@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Hub - Advanced Task & Knowledge Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Productivity Hub</h2>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="tasks">
+                    <span class="nav-icon">✅</span>
+                    Tasks
+                </a>
+                <a href="#" class="nav-item" data-section="calendar">
+                    <span class="nav-icon">📅</span>
+                    Calendar
+                </a>
+                <a href="#" class="nav-item" data-section="darkboard">
+                    <span class="nav-icon">🧠</span>
+                    Darkboard
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <!-- Tasks Overview -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>📋 Today's Tasks</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="task-summary" id="taskSummary">
+                                <div class="progress-ring">
+                                    <div class="progress-text">0%</div>
+                                </div>
+                                <div class="task-stats">
+                                    <div class="stat">
+                                        <span class="stat-number">0</span>
+                                        <span class="stat-label">Total</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-number">0</span>
+                                        <span class="stat-label">Done</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar Overview -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>📅 This Week</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="calendar-preview" id="calendarPreview">
+                                <!-- Calendar preview will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>📈 Quick Stats</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="quick-stats">
+                                <div class="stat-item">
+                                    <span class="stat-icon">🎯</span>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="totalTasks">0</span>
+                                        <span class="stat-name">Total Tasks</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-icon">⚡</span>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="completedToday">0</span>
+                                        <span class="stat-name">Completed Today</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-icon">🧠</span>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="darkboardNodes">0</span>
+                                        <span class="stat-name">Darkboard Nodes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Widget -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>🌤️ Weather</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="weather-widget">
+                                <div class="weather-main">
+                                    <span class="weather-temp">22°C</span>
+                                    <span class="weather-desc">Partly Cloudy</span>
+                                </div>
+                                <div class="weather-details">
+                                    <span>Humidity: 65%</span>
+                                    <span>Wind: 12 km/h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Notes -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>📝 Recent Notes</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="recent-notes" id="recentNotes">
+                                <!-- Recent darkboard notes will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Productivity Tip -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>💡 Productivity Tip</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="productivity-tip">
+                                <p>"Break down large tasks into smaller, manageable chunks to maintain momentum and avoid overwhelm."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section id="tasks" class="content-section">
+                <div class="section-header">
+                    <h1>Tasks</h1>
+                    <button class="btn btn--primary" id="addTaskBtn">
+                        <span>+</span> Add Task
+                    </button>
+                </div>
+
+                <div class="tasks-controls">
+                    <div class="search-filter-bar">
+                        <input type="text" class="form-control" id="taskSearch" placeholder="Search tasks...">
+                        <select class="form-control" id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+                            <option value="Health">Health</option>
+                        </select>
+                        <select class="form-control" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="Not Started">Not Started</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tasks-container">
+                    <div class="tasks-list" id="tasksList">
+                        <!-- Tasks will be populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section id="calendar" class="content-section">
+                <div class="section-header">
+                    <h1>Calendar</h1>
+                    <div class="calendar-controls">
+                        <button class="btn btn--secondary" id="prevMonth">‹</button>
+                        <span id="currentMonth">October 2025</span>
+                        <button class="btn btn--secondary" id="nextMonth">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar grid will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="events-sidebar">
+                    <h3>Events</h3>
+                    <button class="btn btn--primary" id="addEventBtn">Add Event</button>
+                    <div class="events-list" id="eventsList">
+                        <!-- Events will be populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Darkboard Section -->
+            <section id="darkboard" class="content-section">
+                <div class="section-header">
+                    <h1>Darkboard</h1>
+                    <div class="darkboard-controls">
+                        <button class="btn btn--secondary" id="zoomInBtn">🔍+</button>
+                        <button class="btn btn--secondary" id="zoomOutBtn">🔍-</button>
+                        <button class="btn btn--secondary" id="resetZoomBtn">Reset</button>
+                        <button class="btn btn--primary" id="addNodeBtn">Add Node</button>
+                    </div>
+                </div>
+
+                <div class="darkboard-container">
+                    <canvas id="darkboardCanvas" width="1200" height="800"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="taskModalTitle">Add Task</h2>
+                <button class="modal-close" id="taskModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="taskDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-control" id="taskCategory" required>
+                                <option value="Work">Work</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Study">Study</option>
+                                <option value="Health">Health</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Priority</label>
+                            <select class="form-control" id="taskPriority" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" class="form-control" id="taskDueDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select class="form-control" id="taskStatus" required>
+                                <option value="Not Started">Not Started</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--secondary" id="cancelTask">Cancel</button>
+                <button type="submit" class="btn btn--primary" id="saveTask">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal -->
+    <div id="eventModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Event</h2>
+                <button class="modal-close" id="eventModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control" id="eventTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="eventDescription" rows="2"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="eventDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Time</label>
+                            <input type="time" class="form-control" id="eventTime" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" id="eventCategory" required>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--secondary" id="cancelEvent">Cancel</button>
+                <button type="submit" class="btn btn--primary" id="saveEvent">Save Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Node Modal -->
+    <div id="nodeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Node</h2>
+                <button class="modal-close" id="nodeModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="nodeForm">
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" class="form-control" id="nodeTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Content</label>
+                        <textarea class="form-control" id="nodeContent" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Type</label>
+                            <select class="form-control" id="nodeType" required>
+                                <option value="Text Note">Text Note</option>
+                                <option value="Idea Node">Idea Node</option>
+                                <option value="Task Node">Task Node</option>
+                                <option value="Reference Node">Reference Node</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select class="form-control" id="nodeCategory" required>
+                                <option value="Work">Work</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Study">Study</option>
+                                <option value="Health">Health</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--secondary" id="cancelNode">Cancel</button>
+                <button type="submit" class="btn btn--primary" id="saveNode">Save Node</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="contextMenu" class="context-menu hidden">
+        <div class="context-item" data-action="addNode">Add Node</div>
+        <div class="context-item" data-action="deleteNode">Delete Node</div>
+        <div class="context-item" data-action="editNode">Edit Node</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
